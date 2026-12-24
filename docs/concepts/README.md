@@ -4,7 +4,7 @@ Eshu turns source data into facts. Before facts can be processed,
 something has to accept incoming items and hand them on in sane
 groups. That accepting-and-grouping step is **intake**. This repo
 exists so intake can live as its own component instead of inside Eshu
-core. The upstream issue references are in
+core. The contribution ground rules are in
 [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 What's here so far is the smallest honest version of that step: item

@@ -5,7 +5,7 @@ page is the quick version, and CONTRIBUTING.md wins on any disagreement.
 
 ## Setup
 
-Go 1.26.10 (the `go` line in [go.mod](../../go.mod)). No third-party
+Go 1.26.11 (the `go` line in [go.mod](../../go.mod)). No third-party
 dependencies to fetch. For a quick focused run:
 
 ```sh
@@ -30,5 +30,5 @@ tests, and the race suite with its coverage floor.
 - PR lanes never touch live systems: tests run against `testdata/`
   fixtures. Keep base images digest-pinned.
 - Shell scripts pass `shellcheck`.
-- The [CI notes](../ci) explain how each gate was set up and proved —
-  read the relevant one before changing a gate.
+- Read the live gate definitions in `.github/workflows/` and the
+  `Makefile` before changing a gate.
