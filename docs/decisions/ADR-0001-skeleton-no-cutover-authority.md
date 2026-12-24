@@ -1,10 +1,10 @@
-# ADR-0001: Skeleton first, no cutover authority
+# ADR-0001: Skeleton first, not yet accepting production traffic
 
 ## Status
 
-Accepted. Recorded in [CONTRIBUTING.md](../../CONTRIBUTING.md): "The
-ingester holds no cutover authority until its reviewed cutover (Refs
-`eshu-hq/eshu-ingester#1`, part of `eshu-hq/eshu#6707`)."
+Accepted. Recorded in [CONTRIBUTING.md](../../CONTRIBUTING.md): this
+experimental scaffold is not yet accepting production traffic, and no
+production Eshu system sends work to it.
 
 ## Context
 
@@ -18,8 +18,10 @@ to be a service.
 
 Ship the smallest honest seed: `internal/intake` validation + batching
 and a `cmd/ingester` one-shot CLI whose whole contract is its exit
-code. No server, queue, or storage. Call it a skeleton everywhere, and
-give it no cutover authority until a reviewed cutover says otherwise.
+code. No server, queue, or storage. Call it an experimental scaffold
+everywhere: it is not yet accepting production traffic, and it must
+stay that way until a reviewed decision explicitly approves production
+wiring.
 
 ## Consequences
 

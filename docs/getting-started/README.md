@@ -1,6 +1,11 @@
 # Getting started with eshu-ingester
 
-You'll need Go 1.26.10 (the `go` line in [go.mod](../../go.mod)). The
+> **Experimental scaffold — not a production service.** The steps below
+> build a local prototype binary for experimenting with the intake
+> batcher. Nothing here is deployable and nothing accepts production
+> traffic.
+
+You'll need Go 1.26.11 (the `go` line in [go.mod](../../go.mod)). The
 module has no third-party dependencies — standard library only.
 
 ## Build and run once
