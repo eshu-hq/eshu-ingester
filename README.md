@@ -44,6 +44,19 @@ flowchart LR
     ING["eshu-ingester<br/>(experimental scaffold)<br/>in-memory batcher prototype"] -.->|"planned intake step,<br/>not wired in production"| CORE
 ```
 
+Text version: External providers (GitHub, GitLab, AWS, GCP, Jira,
+PagerDuty, Bitbucket) send signed webhooks to eshu-webhook, which
+verifies and normalizes them and posts triggers to Eshu core's intake
+API. eshu-workflow plans runs and leases work claims to
+eshu-extension-host, which runs single-call collector-sdk/v1alpha1
+collectors, commits results, and completes the claim back to
+eshu-workflow; eshu-workflow coordinates claims and runs with Eshu core
+(dashed). Eshu core drives eshu-scanner-worker, four short-lived scanner
+programs, over paginated collector-sdk/v1alpha3 through its extension
+host, and receives their stdout result pages. eshu-ingester, the
+experimental in-memory batcher prototype, has a dashed arrow to Eshu
+core as a planned intake step that is not wired in production.
+
 ## When it fits, and when it doesn't
 
 Use it now only if you're developing or testing the intake seed itself,

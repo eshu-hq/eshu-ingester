@@ -30,6 +30,5 @@ tests, and the race suite with its coverage floor.
 - PR lanes never touch live systems: tests run against `testdata/`
   fixtures. Keep base images digest-pinned.
 - Shell scripts pass `shellcheck`.
-- The archived [internal CI setup proofs](../internal/ci) record how
-  each gate was set up and proved — read the live gate definitions in
-  `.github/workflows/` and the `Makefile` before changing a gate.
+- Read the live gate definitions in `.github/workflows/` and the
+  `Makefile` before changing a gate.

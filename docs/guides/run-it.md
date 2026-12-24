@@ -28,9 +28,7 @@ docker run --rm eshu-ingester:local             # exit 2 (usage)
 ```
 
 Treat the image as build-and-exit-code proof for CI, not as a
-deployable workload. The image behaviour was recorded in the archived
-[supply-chain proof](../internal/ci/supply-chain-6.md) when the lane
-was set up.
+deployable workload.
 
 ## What you'll observe
 
