@@ -80,5 +80,5 @@ floor. For a quick focused run, `go test ./... -count=1` is enough.
 
 ## Contributing, security, and licence
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). The license is MIT; see [LICENSE](LICENSE). Source files also carry an MIT
-SPDX header. Report security problems privately through [GitHub Private Vulnerability Reporting](https://github.com/eshu-hq/eshu/security/advisories/new); see the [organization security policy](https://github.com/eshu-hq/.github/blob/main/SECURITY.md). Do not open a public issue for a vulnerability.
+See [CONTRIBUTING.md](CONTRIBUTING.md). The license is MIT; see [LICENSE](LICENSE). Report security problems
+privately through [GitHub Private Vulnerability Reporting](https://github.com/eshu-hq/eshu/security/advisories/new); see the [organization security policy](https://github.com/eshu-hq/.github/blob/main/SECURITY.md). Do not open a public issue for a vulnerability.
