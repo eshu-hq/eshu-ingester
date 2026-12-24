@@ -1,11 +1,16 @@
 # eshu-ingester docs
 
-Straight up: this repo is an early skeleton, not a running service. It
-holds a small batching library (`internal/intake`) and a one-shot
-command (`cmd/ingester`) that accepts a single item ID and exits.
-Nothing here listens on a port, reads a queue, or stores anything, and
-no production Eshu system sends work to it. These docs describe what
-the seed code proves — please don't read them as a service manual.
+> **Experimental scaffold — not a production service.** This repo is a
+> prototype for experimenting with Eshu's intake step. Do not deploy
+> it, do not send it production traffic, and do not depend on it.
+
+Straight up: this repo is an early experimental scaffold, not a
+running service. It holds a small batching library
+(`internal/intake`) and a one-shot command (`cmd/ingester`) that
+accepts a single item ID and exits. Nothing here listens on a port,
+reads a queue, or stores anything, and no production Eshu system sends
+work to it. These docs describe what the seed code proves — please
+don't read them as a service manual.
 
 ## Start here
 
@@ -24,7 +29,6 @@ the seed code proves — please don't read them as a service manual.
 
 | Doc | What's in it |
 | --- | --- |
-| [CI notes](ci) | Dated notes on how each CI gate in this repo was set up and proved |
-| [Contributing](../CONTRIBUTING.md) | Local gates, CI lanes, and the upstream tracking issues (canonical) |
+| [Contributing](../CONTRIBUTING.md) | Local gates, CI lanes, and the coverage-floor rule (canonical) |
 
 Back to the [repo README](../README.md).

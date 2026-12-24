@@ -1,12 +1,14 @@
-# eshu-ingester: early skeleton, not a running service
+# eshu-ingester: experimental scaffold, not a production service
 
-Status: pre-release skeleton. This repo is the future home of Eshu's
-intake step, the bit that accepts incoming items and groups them into
-batches. Today it holds a small batching library and a one-shot command
-that accepts a single item ID and exits. Nothing here listens on a port,
-reads a queue, or stores anything, and no production Eshu system sends
-work to it. Please read this README as "what the seed code proves", not
-as a service you can point traffic at.
+> **Experimental scaffold — not a production service.** This repo is a
+> prototype for experimenting with Eshu's intake step (accepting
+> incoming items and grouping them into batches). Do not deploy it, do
+> not send it production traffic, and do not depend on it: today it
+> holds only a small in-memory batching library and a one-shot command
+> that accepts a single item ID and exits. Nothing here listens on a
+> port, reads a queue, or stores anything, and no production Eshu
+> system sends work to it. Please read this README as "what the seed
+> code proves", not as a service you can point traffic at.
 
 In one line: `internal/intake` validates items and groups them by count
 or age, and `cmd/ingester` admits exactly one item per run and reports
@@ -23,6 +25,24 @@ Today the only interface is "run the binary with one item ID, read the
 exit code". The dashed arrow is why the repo exists. It isn't behaviour
 you can use yet, and nothing in this tree runs the binary on a schedule
 or from another service.
+
+## How the five platform services fit together
+
+`eshu-ingester` is the experimental scaffold in this picture: a planned
+intake step that is not wired into production. The other four services
+(and Eshu core) do the live work.
+
+```mermaid
+flowchart LR
+    PROV["External Providers<br/>(GitHub, GitLab, AWS, GCP,<br/>Jira, PagerDuty, Bitbucket)"] -->|"signed webhooks"| WH["eshu-webhook<br/>(pre-release HTTP service)<br/>verifies & normalizes triggers"]
+    WH -->|"POST /api/v1/webhook/intake/*"| CORE["Eshu core<br/>(intake API, reducer,<br/>graph & built-in host)"]
+    WF["eshu-workflow<br/>(pre-release: coordinator + claim-plane)<br/>plans runs & leases work claims"] -->|"leased claims"| EH["eshu-extension-host<br/>(pre-release standalone host)<br/>runs single-call collector-sdk/v1alpha1"]
+    EH -->|"commit results & complete claim"| WF
+    WF -.->|"claim & run coordination"| CORE
+    CORE -->|"paginated collector-sdk/v1alpha3<br/>(via core extension host)"| SW["eshu-scanner-worker<br/>(pre-release CLI binaries)<br/>4 short-lived scanner programs"]
+    SW -->|"stdout result pages"| CORE
+    ING["eshu-ingester<br/>(experimental scaffold)<br/>in-memory batcher prototype"] -.->|"planned intake step,<br/>not wired in production"| CORE
+```
 
 ## When it fits, and when it doesn't
 
@@ -54,14 +74,13 @@ the container run and what CI checks.
 
 | Doc | What's in it |
 | --- | --- |
-| [Docs index](docs/README.md) | Every docs section, grouped — skeleton status up front |
+| [Docs index](docs/README.md) | Every docs section, grouped — experimental-scaffold status up front |
 | [Getting started](docs/getting-started/README.md) | Build the binary and run it once |
 | [Guides](docs/guides/README.md) | Run it locally or in a container; work on the batcher |
 | [Concepts](docs/concepts/README.md) | The batching rules, the one-shot exit-code contract, and where the code stops today |
 | [Reference](docs/reference/README.md) | Exit codes, library errors, and the (short) config surface |
 | [Diagrams](docs/diagrams/README.md) | Every diagram, each with a plain-text version |
-| [CI notes](docs/ci) | Dated notes on how each CI gate in this repo was set up and proved |
-| [Contributing](CONTRIBUTING.md) | Local gates, CI lanes, the coverage-floor rule, and the upstream tracking issues |
+| [Contributing](CONTRIBUTING.md) | Local gates, CI lanes, and the coverage-floor rule |
 
 ## Related repos
 

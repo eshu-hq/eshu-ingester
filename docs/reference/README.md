@@ -38,5 +38,5 @@ Key API: `Item` (+ `Validate`), `NewBatcher(maxItems, maxAge, now)`,
 | | |
 | --- | --- |
 | Module | `github.com/eshu-hq/eshu-ingester` |
-| Go | 1.26.10 (see [go.mod](../../go.mod)) |
+| Go | 1.26.11 (see [go.mod](../../go.mod)) |
 | Third-party dependencies | none — standard library only |

@@ -1,16 +1,23 @@
 # Contributing
 
-This repo is a skeleton: the tree holds only `README.md` today. The
-ingester holds no cutover authority until its reviewed cutover
-(Refs `eshu-hq/eshu-ingester#1`, part of `eshu-hq/eshu#6707`).
+> **Experimental scaffold — not a production service.** `eshu-ingester`
+> is a prototype for experimenting with Eshu's intake step. It is not
+> yet accepting production traffic, and no production Eshu system sends
+> work to it. Contributions should keep it that way: no servers,
+> queues, storage, schedulers, or production wiring without a reviewed
+> decision that explicitly approves it.
+
+This repo holds a Go module (`github.com/eshu-hq/eshu-ingester`, Go
+1.26.11 per the `go` line in [go.mod](go.mod)) with a small batching
+library (`internal/intake`) and a one-shot command (`cmd/ingester`).
+There are no third-party dependencies — standard library only.
 
 ## Local gates
 
-`make ci` runs the same `lint`, `test`, and `race` lane commands CI runs,
-once Go code exists. Run it before every push. Until `go.mod` lands each
-target passes vacuous; afterwards `go.mod` is the version of record and CI
-installs exactly that. `make lint` also runs `actionlint` for workflow
-changes.
+`make ci` runs the same `lint`, `test`, and `race` lane commands CI
+runs. Run it before every push. `go.mod` is the version of record and
+CI installs exactly that. `make lint` also runs `actionlint` for
+workflow changes.
 
 Shell scripts pass `shellcheck` (see the `shell` lane).
 
@@ -35,11 +42,10 @@ runs `govulncheck` and `gosec` only.
 
 ## Coverage floor
 
-The `race` job fails below `COVERAGE_FLOOR` in `ci.yml`. The seed floor is
-`0`: when the first Go code lands, that child measures the baseline,
-sets the floor there, and files the test-writing work to reach the 90%
-target. The floor may only rise. Never lower it, exclude packages silently,
-or delete assertions to move the number.
+The `race` job fails below `COVERAGE_FLOOR` in `ci.yml` (currently
+`100.0` in the `Makefile`, measured from the `internal/intake`
+baseline). The floor may only rise. Never lower it, exclude packages
+silently, or delete assertions to move the number.
 
 ## Fixture-only CI
 

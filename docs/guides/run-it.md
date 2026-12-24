@@ -28,9 +28,9 @@ docker run --rm eshu-ingester:local             # exit 2 (usage)
 ```
 
 Treat the image as build-and-exit-code proof for CI, not as a
-deployable workload. The image behaviour was recorded in
-[docs/ci/supply-chain-6.md](../ci/supply-chain-6.md) when the lane was
-set up.
+deployable workload. The image behaviour was recorded in the archived
+[supply-chain proof](../internal/ci/supply-chain-6.md) when the lane
+was set up.
 
 ## What you'll observe
 
@@ -48,4 +48,4 @@ watch yet.
 `make ci` is the local version of the CI lanes: `go vet`,
 `golangci-lint`, a format check, a `go mod tidy` diff, the 500-line
 file cap, the test suite, and the race suite with a coverage floor.
-See [Contributing](../contributing/README.md) and the [CI notes](../ci).
+See [Contributing](../contributing/README.md).
