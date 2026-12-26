@@ -1,6 +1,8 @@
 # eshu-ingester: experimental scaffold, not a production service
 
-> **Experimental scaffold — not a production service.** This repo is a
+> **Experimental scaffold — not a production service.** Production
+> deployments run the `eshu` core ingester in
+> [eshu-hq/eshu](https://github.com/eshu-hq/eshu). This repo is a
 > prototype for experimenting with Eshu's intake step (accepting
 > incoming items and grouping them into batches). Do not deploy it, do
 > not send it production traffic, and do not depend on it: today it
@@ -34,12 +36,12 @@ intake step that is not wired into production. The other four services
 
 ```mermaid
 flowchart LR
-    PROV["External Providers<br/>(GitHub, GitLab, AWS, GCP,<br/>Jira, PagerDuty, Bitbucket)"] -->|"signed webhooks"| WH["eshu-webhook<br/>(pre-release HTTP service)<br/>verifies & normalizes triggers"]
+    PROV["External Providers<br/>(GitHub, GitLab, AWS, GCP,<br/>Jira, PagerDuty, Bitbucket)"] -->|"signed webhooks"| WH["eshu-webhook<br/>(HTTP service)<br/>verifies & normalizes triggers"]
     WH -->|"POST /api/v1/webhook/intake/*"| CORE["Eshu core<br/>(intake API, reducer,<br/>graph & built-in host)"]
-    WF["eshu-workflow<br/>(pre-release: coordinator + claim-plane)<br/>plans runs & leases work claims"] -->|"leased claims"| EH["eshu-extension-host<br/>(pre-release standalone host)<br/>runs single-call collector-sdk/v1alpha1"]
+    WF["eshu-workflow<br/>(coordinator + claim-plane)<br/>plans runs & leases work claims"] -->|"leased claims"| EH["eshu-extension-host<br/>(standalone host)<br/>runs single-call collector-sdk/v1alpha1"]
     EH -->|"commit results & complete claim"| WF
     WF -.->|"claim & run coordination"| CORE
-    CORE -->|"paginated collector-sdk/v1alpha3<br/>(via core extension host)"| SW["eshu-scanner-worker<br/>(pre-release CLI binaries)<br/>4 short-lived scanner programs"]
+    CORE -->|"paginated collector-sdk/v1alpha3<br/>(via core extension host)"| SW["eshu-scanner-worker<br/>(CLI binaries)<br/>4 short-lived scanner programs"]
     SW -->|"stdout result pages"| CORE
     ING["eshu-ingester<br/>(experimental scaffold)<br/>in-memory batcher prototype"] -.->|"planned intake step,<br/>not wired in production"| CORE
 ```
@@ -101,7 +103,7 @@ the container run and what CI checks.
 lives today, and where this component's tracking issues live. Nothing
 calls this repo yet and it calls nothing back: [go.mod](go.mod) declares
 no requirements at all, and the code uses only the Go standard library.
-See [Start Here](https://github.com/eshu-hq/eshu/blob/main/docs/public/start-here.md) and the 31-repo
+See [Start Here](https://github.com/eshu-hq/eshu/blob/main/docs/public/start-here.md) and the
 [Repository Map](https://github.com/eshu-hq/eshu/blob/main/REPOSITORIES.md) for the full org layout.
 
 ## Development
