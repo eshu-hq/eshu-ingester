@@ -2,8 +2,9 @@
 
 ## Status
 
-Accepted. Recorded in [CONTRIBUTING.md](../../CONTRIBUTING.md): this
-experimental scaffold is not yet accepting production traffic, and no
+Superseded by [ADR-0002](ADR-0002-retire-skeleton-keep-core-ingester.md).
+Previously accepted and recorded in [CONTRIBUTING.md](../../CONTRIBUTING.md):
+this experimental scaffold is not yet accepting production traffic, and no
 production Eshu system sends work to it.
 
 ## Context

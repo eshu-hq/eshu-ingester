@@ -19,4 +19,5 @@ Keep it short. Link to code and docs instead of restating them.
 
 | ADR | Decision | Status |
 | --- | --- | --- |
-| [ADR-0001](ADR-0001-skeleton-no-cutover-authority.md) | Ship an experimental scaffold first; it is not yet accepting production traffic | accepted |
+| [ADR-0001](ADR-0001-skeleton-no-cutover-authority.md) | Ship an experimental scaffold first; it is not yet accepting production traffic | superseded by ADR-0002 |
+| [ADR-0002](ADR-0002-retire-skeleton-keep-core-ingester.md) | Retire skeleton without repurposing; stop `main`-push `:latest` image publishing | accepted |

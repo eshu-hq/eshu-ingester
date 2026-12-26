@@ -1,8 +1,10 @@
 # eshu-ingester: experimental scaffold, not a production service
 
-> **Experimental scaffold — not a production service.** Production
+> **Retired experimental scaffold — pending archival (see [ADR-0002](docs/decisions/ADR-0002-retire-skeleton-keep-core-ingester.md) and [#35](https://github.com/eshu-hq/eshu-ingester/issues/35)).** Production
 > deployments run the `eshu` core ingester in
-> [eshu-hq/eshu](https://github.com/eshu-hq/eshu). This repo is a
+> [eshu-hq/eshu](https://github.com/eshu-hq/eshu) alongside the extracted
+> [eshu-hq/eshu-collector-git](https://github.com/eshu-hq/eshu-collector-git)
+> satellite. This repo is a
 > prototype for experimenting with Eshu's intake step (accepting
 > incoming items and grouping them into batches). Do not deploy it, do
 > not send it production traffic, and do not depend on it: today it
