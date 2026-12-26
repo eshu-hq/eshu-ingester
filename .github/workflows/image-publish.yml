@@ -1,27 +1,13 @@
 name: image-publish
 
-# Publishes the ingester image to GHCR on two events:
-#   - every push to main             -> :main, :latest (moving), :sha-<long-sha>
-#   - every v* version-tag push       -> that tag (existing tag guards intact)
-# Nothing runs on a pull request, and nothing here deploys. A version tag
-# must point at the protected main head: a v* tag cut from any other commit
-# fails before anything is built or pushed. A person copies the digest from
-# the job summary into the activation's seed.image (README, "Releasing").
-#
-# Tag-event output is byte-identical to the tag-only template this file is
-# derived from (eshu-collector-tempo release.yml): the tag guards run only
-# when github.ref_type == 'tag', the tag metadata step emits exactly
-# type=ref,event=tag, and the build-push tags field concatenates the two
-# metadata outputs (the skipped step contributes the empty string).
-#
-# No manifest-version guard: this repo holds no manifest.yaml, so there is
-# no manifest version to match the tag against. If a manifest.yaml lands,
-# add the template's "Require the tag to match the manifest version" step
-# (tag-gated) before the build.
+# Publishes the ingester image to GHCR on explicit v* version tags only
+# (main-branch moving :latest publishing was retired under ADR-0002 so
+# maintenance merges never publish a new skeleton image). Nothing runs on a
+# pull request, and nothing here deploys. A version tag must point at the
+# protected main head: a v* tag cut from any other commit fails before
+# anything is built or pushed.
 on:
   push:
-    branches:
-      - main
     tags:
       - "v*"
 
