@@ -24,7 +24,8 @@ tests, and the race suite with its coverage floor.
 ## Ground rules
 
 - CI job names are frozen because branch protection requires
-  `ci-complete`. Docs-only PRs run no lane and stay mergeable through it.
+  `go-ci / ci-complete`. Docs-only PRs run no lane and stay mergeable
+  through it.
 - The coverage floor may only rise. Never lower it, exclude packages
   silently, or delete assertions to move the number.
 - PR lanes never touch live systems: tests run against `testdata/`
